@@ -35,7 +35,7 @@ def run(name):
                     content=m.get("content","")
                     ref=str((m.get("message_reference") or {}).get("message_id",""))
                     mentioned=c["bot_id"] in {str(x["id"]) for x in m.get("mentions",[])} or f"<@{c['bot_id']}>" in content or f"<@!{c['bot_id']}>" in content
-                    if not (mentioned or ref in own): continue
+                    if not (mentioned or ref in own or ch in c.get("free_channels",set())): continue
                     if author.get("bot") and uid not in c["bots"]: continue
                     if not author.get("bot") and c["users"] and uid not in c["users"]: continue
                     prompt=re.sub(rf"<@!?{re.escape(c['bot_id'])}>","",content).strip() or "こんにちは。"
